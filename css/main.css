@@ -170,25 +170,33 @@
   z-index: 4;
 }
 
-/* The games row gets its own scatter, so the two rows don't read as copies. */
-.work-fan--games .work-card:nth-child(1) {
-  --tilt: 4.4deg;
-  --stagger: -1.2%;
-}
+/* The side-projects row is two wide cards that span the same width as the four
+   above (2 × 51% less one 2% overlap), at the same height — so 2:1, since a
+   square card is 26.5% of the row. Radii are split per axis to keep the
+   corners round, and the tilts are gentler: the same angle swings a card twice
+   as wide twice as far. Desktop only — phones stack every card as a banner. */
+@media only screen and (min-width: 671px) {
+  .work-fan--games .work-card {
+    flex-basis: 51%;
+    aspect-ratio: 2 / 1;
+    border-radius: 4% / 8%;
+  }
 
-.work-fan--games .work-card:nth-child(2) {
-  --tilt: -3.8deg;
-  --stagger: 1.8%;
-}
+  .work-fan--games .work-card picture,
+  .work-fan--games .work-card img {
+    aspect-ratio: 2 / 1;
+    border-radius: 3% / 6%;
+  }
 
-.work-fan--games .work-card:nth-child(3) {
-  --tilt: 6.2deg;
-  --stagger: -0.6%;
-}
+  .work-fan--games .work-card:nth-child(1) {
+    --tilt: -2.4deg;
+    --stagger: 0.6%;
+  }
 
-.work-fan--games .work-card:nth-child(4) {
-  --tilt: -7.5deg;
-  --stagger: 2.2%;
+  .work-fan--games .work-card:nth-child(2) {
+    --tilt: 2.8deg;
+    --stagger: -0.8%;
+  }
 }
 
 /* Width-scoped as well as hover-scoped: a narrow desktop window still matches
@@ -306,7 +314,7 @@
      this one is neither floating nor over the page.
 
      It sits directly on the artwork now the plate fills the card, so the corner
-     it lands in was checked rather than assumed: across all sixteen plates the
+     it lands in was checked rather than assumed: across all twelve plates the
      region under the label is background rather than mark, and the weakest
      contrast against the label colour is 13.6:1. Comfortably AAA in both
      themes, which is why it can go without a scrim.
