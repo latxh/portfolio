@@ -123,6 +123,12 @@
     max-width: 100%;
     padding-top: 20px;
   }
+
+  /* Flat on a phone, like the work cards; focus keeps its ring. */
+  .photo-item,
+  .photo-item:has(.photo-open:focus-visible) {
+    box-shadow: none;
+  }
 }
 
 /* Lightbox — the photo enlarged in the same card language, over a blurred

@@ -327,12 +327,14 @@
      Radius has to leave percentages behind here. 8% of a rectangle is 8% of the
      width horizontally and 8% of the height vertically, which draws an ellipse
      at the corners; the same reason photos.css sizes its card radius in px. */
+  /* Laid flat on a phone: stacked full width, a shadow only adds noise. */
   .work-card {
     flex: none;
     padding: 7px;
     aspect-ratio: auto;
     height: 240px;
     border-radius: 24px;
+    box-shadow: none;
   }
 
   /* The plate fills the card and crops, rather than setting the card's height
