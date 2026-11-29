@@ -110,23 +110,41 @@
       <div class="work-fan work-fan--games">
         <a class="work-card" href="https://bloomgame.net/" target="_blank" rel="noopener"
           aria-label="Bloom — a Spore-inspired evolution game">
-          <picture>
-            <source data-dark srcset="/assets/games/bloom-wide-dark.webp"
-              media="(prefers-color-scheme: dark)" />
-            <img src="/assets/games/bloom-wide.webp" alt="Bloom" width="1600" height="800"
-              loading="lazy" decoding="async" />
-          </picture>
+          <span class="work-card__media">
+            <picture>
+              <source data-dark srcset="/assets/games/bloom-wide-dark.webp"
+                media="(prefers-color-scheme: dark)" />
+              <img src="/assets/games/bloom-wide.webp" alt="Bloom" width="1600" height="800"
+                loading="lazy" decoding="async" />
+            </picture>
+            <span class="work-card__preview" aria-hidden="true">
+              <video muted loop playsinline preload="none" disablepictureinpicture>
+                <source src="/assets/games/bloom-preview.webm" type="video/webm" />
+                <source src="/assets/games/bloom-preview.mp4" type="video/mp4" />
+              </video>
+              <img class="work-card__logo" src="/assets/games/bloom-wide-logo.webp" alt=""
+                width="1600" height="800" loading="lazy" decoding="async" />
+            </span>
+          </span>
           <span class="tool-tip">Bloom</span>
         </a>
 
         <a class="work-card" href="https://dailydivot.io/" target="_blank" rel="noopener"
           aria-label="Daily Divot — a new golf hole every day">
-          <picture>
-            <source data-dark srcset="/assets/games/daily-divot-wide-dark.webp"
-              media="(prefers-color-scheme: dark)" />
-            <img src="/assets/games/daily-divot-wide.webp" alt="Daily Divot" width="1600" height="800"
-              loading="lazy" decoding="async" />
-          </picture>
+          <span class="work-card__media">
+            <picture>
+              <source data-dark srcset="/assets/games/daily-divot-wide-dark.webp"
+                media="(prefers-color-scheme: dark)" />
+              <img src="/assets/games/daily-divot-wide.webp" alt="Daily Divot" width="1600" height="800"
+                loading="lazy" decoding="async" />
+            </picture>
+            <span class="work-card__preview" aria-hidden="true">
+              <img class="work-card__still" src="/assets/games/daily-divot-preview.webp" alt=""
+                width="1400" height="700" loading="lazy" decoding="async" />
+              <img class="work-card__logo" src="/assets/games/daily-divot-wide-logo.webp" alt=""
+                width="1600" height="800" loading="lazy" decoding="async" />
+            </span>
+          </span>
           <span class="tool-tip">Daily Divot</span>
         </a>
       </div>

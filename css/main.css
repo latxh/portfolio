@@ -129,6 +129,20 @@
   border-radius: 6%;
 }
 
+/* Wraps the plate and, on the side-project cards, the hover preview that fades
+   in over it. Clips the preview to the plate's corners. */
+.work-card__media {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6%;
+}
+
+/* Only exists where it can be hovered: phones never fetch the footage. */
+.work-card__preview {
+  display: none;
+}
+
 /* height: auto is load-bearing — the width/height attributes on the markup are
    presentational hints, so without it each image is pinned to a literal 800px
    tall and aspect-ratio is ignored. The attributes stay for CLS. */
@@ -182,6 +196,7 @@
     border-radius: 4% / 8%;
   }
 
+  .work-fan--games .work-card__media,
   .work-fan--games .work-card picture,
   .work-fan--games .work-card img {
     aspect-ratio: 2 / 1;
@@ -207,6 +222,59 @@
     --pop: 1.03;
     box-shadow: 0 18px 40px var(--shadow);
     z-index: 5;
+  }
+
+  /* Side-project cards swap their plate for a look at the game while hovered:
+     footage (or a slowly drifting still) under the same logo, in the same
+     spot, so only the background changes. app.js adds .is-previewing once
+     there is a frame to show, so a slow video never fades in as a blank. */
+  .work-card__preview {
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .work-card.is-previewing .work-card__preview {
+    opacity: 1;
+  }
+
+  .work-card__preview video,
+  .work-card__preview .work-card__still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  /* A soft shade behind the logo so it holds up over busy footage. */
+  .work-card__preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0));
+  }
+
+  .work-card__preview .work-card__logo {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    height: 100%;
+    filter: drop-shadow(0 4px 14px rgb(0 0 0 / 0.35));
+  }
+
+  .work-card__still {
+    transform: scale(1.02);
+    transition: transform 8s cubic-bezier(0.2, 0.6, 0.3, 1);
+  }
+
+  .work-card.is-previewing .work-card__still {
+    transform: scale(1.12) translate(-2%, 1%);
   }
 
   /* Cards on both sides push away from the hovered one by the same amount, so
@@ -243,6 +311,15 @@
   .work-card:has(+ .work-card + .work-card + .work-card:hover) {
     --shift: -2.5%;
     transition-delay: 90ms;
+  }
+}
+
+/* The still holds still; the video shows its first frame (app.js skips play). */
+@media (prefers-reduced-motion: reduce) {
+  .work-card__still,
+  .work-card.is-previewing .work-card__still {
+    transform: none;
+    transition: none;
   }
 }
 
@@ -292,6 +369,7 @@
 
   /* The plate fills the card and crops, rather than setting the card's height
      from its own square. object-fit: cover is already on the img. */
+  .work-card__media,
   .work-card picture,
   .work-card img {
     height: 100%;
