@@ -7,16 +7,12 @@
   overflow: visible;
 }
 
-/* Album covers fill their card edge to edge — no frame, unlike the work and
-   photo cards — so the cover, the card and the dimming overlay all share one
-   corner. */
 .music-card {
-  --radius: 8px;
   position: absolute;
   width: 80px;
   height: 80px;
   background-color: var(--surface);
-  border-radius: var(--radius);
+  border-radius: 8px;
   transition: transform var(--duration-move) var(--ease-spring),
     background-color var(--duration-fade);
   cursor: pointer;
@@ -32,7 +28,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius);
+  border-radius: 6px;
 }
 
 .music-card::after {
@@ -40,18 +36,9 @@
   position: absolute;
   inset: 0;
   background: var(--card-overlay-clear);
-  border-radius: var(--radius);
+  border-radius: 6px;
   transition: background var(--duration-move) ease;
   pointer-events: none;
-}
-
-@supports (corner-shape: squircle) {
-  .music-card,
-  .music-card img,
-  .music-card::after {
-    border-radius: calc(var(--radius) * var(--squircle-scale));
-    corner-shape: squircle;
-  }
 }
 
 .card-1 {

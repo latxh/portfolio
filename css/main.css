@@ -71,12 +71,10 @@
 /* Work — a fanned row of square logo cards. Tilt, stagger, frame thickness
    and overlap are all measured off the reference comp.
 
-   The frame is a share of the row (2.45% of a card that is itself 26.5% of the
-   row = 0.65%), so it keeps its proportion at any width. It is written in
-   container units rather than a padding percentage so the same length can be
-   subtracted from the card's corner to give the media its concentric one. */
+   Percentages here resolve against .work-fan's width, not the card's, so the
+   frame is expressed as its share of the row (2.45% of a card that is itself
+   26.5% of the row = 0.65%). That keeps the frame proportional at any width. */
 .work-fan {
-  container-type: inline-size;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -94,14 +92,13 @@
   --shift: 0%;
   --lift: 0px;
   --pop: 1;
-  --pad: 0.65cqi;
 
   position: relative;
   flex: 0 0 26.5%;
   aspect-ratio: 1 / 1;
-  padding: var(--pad);
+  padding: 0.65%;
   background-color: var(--surface);
-  border-radius: var(--radius-card);
+  border-radius: 8%;
   box-shadow: var(--shadow-md);
   transform: translateX(var(--shift)) rotate(var(--tilt))
     translateY(calc(var(--stagger) + var(--lift))) scale(var(--pop));
@@ -122,23 +119,7 @@
 .work-card__media,
 .work-card picture,
 .work-card img {
-  border-radius: calc(var(--radius-card) - var(--pad));
-}
-
-/* Squircle corners where supported (Chromium 139+), as on the photo cards;
-   Safari and Firefox keep the round corners above. */
-@supports (corner-shape: squircle) {
-  .work-card {
-    border-radius: calc(var(--radius-card) * var(--squircle-scale));
-    corner-shape: squircle;
-  }
-
-  .work-card__media,
-  .work-card picture,
-  .work-card img {
-    border-radius: calc((var(--radius-card) - var(--pad)) * var(--squircle-scale));
-    corner-shape: squircle;
-  }
+  border-radius: 6%;
 }
 
 /* Wraps the plate and, on the side-project cards, the hover preview that fades
@@ -196,19 +177,21 @@
 
 /* The side-projects row is two wide cards that span the same width as the four
    below (2 × 51% less one 2% overlap), at the same height — so 2:1, since a
-   square card is 26.5% of the row. The tilts are gentler: the same angle
-   swings a card twice as wide twice as far. Desktop only — phones stack every
-   card as a banner. */
+   square card is 26.5% of the row. Radii are split per axis to keep the
+   corners round, and the tilts are gentler: the same angle swings a card twice
+   as wide twice as far. Desktop only — phones stack every card as a banner. */
 @media (min-width: 671px) {
   .work-fan--games .work-card {
     flex-basis: 51%;
     aspect-ratio: 2 / 1;
+    border-radius: 4% / 8%;
   }
 
   .work-fan--games .work-card__media,
   .work-fan--games .work-card picture,
   .work-fan--games .work-card img {
     aspect-ratio: 2 / 1;
+    border-radius: 3% / 6%;
   }
 
   .work-fan--games .work-card:nth-child(1) {
@@ -339,12 +322,17 @@
      than the 7.31px a full-width desktop card gets. Against a short banner the
      percentage also misleads, being a share of the width while the eye reads it
      against the much shorter height. A flat 7px matches desktop at every phone
-     size, which is what a frame this thin should do. */
+     size, which is what a frame this thin should do.
+
+     Radius has to leave percentages behind here. 8% of a rectangle is 8% of the
+     width horizontally and 8% of the height vertically, which draws an ellipse
+     at the corners; the same reason photos.css sizes its card radius in px. */
   .work-card {
-    --pad: 7px;
     flex: none;
+    padding: 7px;
     aspect-ratio: auto;
     height: 240px;
+    border-radius: 24px;
   }
 
   /* The plate fills the card and crops, rather than setting the card's height
@@ -354,6 +342,7 @@
   .work-card img {
     height: 100%;
     aspect-ratio: auto;
+    border-radius: 18px;
   }
 
   /* The fan reads as scatter at full width, but as sloppiness in a 2x2 grid —

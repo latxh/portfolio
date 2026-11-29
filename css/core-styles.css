@@ -63,14 +63,7 @@
   --shadow-lg: 0 18px 40px var(--shadow);
   --shadow-xl: 0 24px 60px var(--shadow);
 
-  /* Cards share one corner. The media inside a card is inset by the card's
-     padding, so its corner is the card's less that padding — concentric curves
-     read as one rounded edge. The squircle versions below are the same corners
-     scaled for corner-shape: squircle, which needs a larger radius to look as
-     round. */
-  --radius-card: 24px;
   --radius-pill: 48px;
-  --squircle-scale: 2.667;
 
   /* Motion. One spring for anything that moves, one plain ease for fades. */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);

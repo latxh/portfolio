@@ -23,13 +23,15 @@
 }
 
 /* Same treatment as the work cards: a frame of surface around the photo, the
-   shared card corner, a resting shadow that deepens on hover or focus. */
+   same corners (24px outside, 18px on the media inside, as a work card draws
+   at full width) and a resting shadow that deepens on hover or focus. Radius
+   is in px rather than the work cards' %, because a percentage radius on these
+   tall, variable-ratio photos would come out elliptical. */
 .photo-item {
-  --pad: 10px;
   margin: 0;
-  padding: var(--pad);
+  padding: 10px;
   background-color: var(--surface);
-  border-radius: var(--radius-card);
+  border-radius: 24px;
   box-shadow: var(--shadow-md);
   transition: box-shadow var(--duration-move) ease;
 }
@@ -42,36 +44,14 @@
   padding: 0;
   border: none;
   background: none;
+  border-radius: 18px;
   cursor: zoom-in;
-}
-
-/* The photo is inset by the card's padding, so its corner is the card's less
-   that padding — concentric, like the work cards. The button carries the same
-   corner so the focus ring hugs the photo. */
-.photo-open,
-.photo-frame {
-  border-radius: calc(var(--radius-card) - var(--pad));
 }
 
 .photo-frame {
   background-color: var(--background);
+  border-radius: 18px;
   overflow: hidden;
-}
-
-/* Squircle corners where supported (Chromium 139+). The superellipse needs a
-   larger radius to look as round, hence the scale. corner-shape is silently
-   ignored by Safari and Firefox, which keep the round corners above. */
-@supports (corner-shape: squircle) {
-  .photo-item {
-    border-radius: calc(var(--radius-card) * var(--squircle-scale));
-    corner-shape: squircle;
-  }
-
-  .photo-open,
-  .photo-frame {
-    border-radius: calc((var(--radius-card) - var(--pad)) * var(--squircle-scale));
-    corner-shape: squircle;
-  }
 }
 
 .photo-frame img,
@@ -169,11 +149,10 @@
 /* No cursor of its own — it inherits zoom-out from the scrim, since clicking
    the card closes too. Only the caption opts out, because it doesn't. */
 .lightbox-card {
-  --pad: 10px;
   margin: 0;
-  padding: var(--pad);
+  padding: 10px;
   background-color: var(--surface);
-  border-radius: var(--radius-card);
+  border-radius: 24px;
   box-shadow: var(--shadow-xl);
   animation: lightbox-card-in 0.25s var(--ease-spring);
 }
@@ -183,7 +162,7 @@
 }
 
 .lightbox-frame {
-  border-radius: calc(var(--radius-card) - var(--pad));
+  border-radius: 18px;
   overflow: hidden;
   line-height: 0;
 }
@@ -196,24 +175,9 @@
   max-width: 100%;
   /* leaves room for the scrim padding, the card padding and the caption */
   max-height: calc(100vh - 170px);
-  border-radius: calc(var(--radius-card) - var(--pad));
-}
-
-/* Squircle to match the grid cards where supported (Chromium 139+). The media
-   carries its own radius here — it is sized to its intrinsic ratio, so it does
-   not always fill the frame. Safari and Firefox keep the round corners. */
-@supports (corner-shape: squircle) {
-  .lightbox-card {
-    border-radius: calc(var(--radius-card) * var(--squircle-scale));
-    corner-shape: squircle;
-  }
-
-  .lightbox-frame,
-  .lightbox-frame img,
-  .lightbox-frame video {
-    border-radius: calc((var(--radius-card) - var(--pad)) * var(--squircle-scale));
-    corner-shape: squircle;
-  }
+  /* The media is sized to its own ratio, so it does not always fill the frame;
+     it carries the frame's corner itself. */
+  border-radius: 18px;
 }
 
 /* The page must not scroll behind the scrim. body already reserves a

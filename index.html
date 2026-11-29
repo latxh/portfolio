@@ -26,7 +26,7 @@
           : "light";
     })();
   </script>
-  <script src="js/analytics.js" async></script>
+  <script src="js/analytics.js?v=20261129" async></script>
   <meta name="description" content="Building thoughtful digital products and capturing life along the way." />
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -43,14 +43,14 @@
   <link rel="preload" href="/fonts/LatchRegular.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="stylesheet" type="text/css" href="css/core-styles.css" />
-  <link rel="stylesheet" type="text/css" href="css/nav.css" />
-  <link rel="stylesheet" type="text/css" href="css/time-machine.css" />
-  <link rel="stylesheet" type="text/css" href="css/tooltip.css" />
-  <link rel="stylesheet" type="text/css" href="css/main.css" />
-  <link rel="stylesheet" type="text/css" href="css/underline.css" />
-  <link rel="stylesheet" type="text/css" href="css/footer.css" />
-  <link rel="stylesheet" type="text/css" href="css/music.css" />
+  <link rel="stylesheet" type="text/css" href="css/core-styles.css?v=20261129" />
+  <link rel="stylesheet" type="text/css" href="css/nav.css?v=20261129" />
+  <link rel="stylesheet" type="text/css" href="css/time-machine.css?v=20261129" />
+  <link rel="stylesheet" type="text/css" href="css/tooltip.css?v=20261129" />
+  <link rel="stylesheet" type="text/css" href="css/main.css?v=20261129" />
+  <link rel="stylesheet" type="text/css" href="css/underline.css?v=20261129" />
+  <link rel="stylesheet" type="text/css" href="css/footer.css?v=20261129" />
+  <link rel="stylesheet" type="text/css" href="css/music.css?v=20261129" />
 </head>
 
 <body class="home-page">
@@ -246,7 +246,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=20261129"></script>
   <!-- The time machine is only needed once someone reaches for it, so it loads
        after the page has finished, or as soon as its toggle is pointed at or
        focused. A click that beats it there is replayed once it has mounted. -->
@@ -259,7 +259,7 @@
         if (state) return;
         state = 1;
         var script = document.createElement("script");
-        script.src = "/js/time-machine.js";
+        script.src = "/js/time-machine.js?v=20261129";
         script.onload = function () {
           state = 2;
           if (replay && toggle) toggle.click();
