@@ -384,43 +384,6 @@ const initTheme = () => {
   });
 };
 
-// Side-project cards fade a look at the game in over their plate while
-// hovered. The footage only loads on first hover (preload="none"), and the
-// fade waits for a frame so a slow connection never shows a blank card.
-const initWorkPreviews = () => {
-  const fine = window.matchMedia("(hover: hover) and (min-width: 671px)");
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  document.querySelectorAll(".work-card__preview").forEach((preview) => {
-    const card = preview.closest(".work-card");
-    const video = preview.querySelector("video");
-    let pauseTimer = 0;
-
-    const show = () => {
-      if (card.matches(":hover")) card.classList.add("is-previewing");
-    };
-
-    card.addEventListener("pointerenter", (event) => {
-      if (!fine.matches || event.pointerType === "touch") return;
-      clearTimeout(pauseTimer);
-      if (!video) {
-        show();
-        return;
-      }
-      video.preload = "auto";
-      if (!still.matches) video.play().catch(() => {});
-      if (video.readyState >= 2) show();
-      else video.addEventListener("loadeddata", show, { once: true });
-    });
-
-    card.addEventListener("pointerleave", () => {
-      card.classList.remove("is-previewing");
-      // Let it keep running under the fade-out, then stop decoding.
-      if (video) pauseTimer = setTimeout(() => video.pause(), 400);
-    });
-  });
-};
-
 const initPillNav = () => {
   document.querySelectorAll(".pill-nav").forEach((pill) => {
     const tabs = pill.querySelectorAll(".pill-tab");
@@ -577,7 +540,6 @@ const initPillNav = () => {
 };
 
 initTheme();
-initWorkPreviews();
 initPillNav();
 initFooterYear();
 initRandomMessage();

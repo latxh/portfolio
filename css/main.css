@@ -138,7 +138,7 @@
   border-radius: 6%;
 }
 
-/* Only exists where it can be hovered: phones never fetch the footage. */
+/* Only exists where it can be hovered: phones never fetch the shots. */
 .work-card__preview {
   display: none;
 }
@@ -224,24 +224,21 @@
     z-index: 5;
   }
 
-  /* Side-project cards swap their plate for a look at the game while hovered:
-     footage (or a slowly drifting still) under the same logo, in the same
-     spot, so only the background changes. app.js adds .is-previewing once
-     there is a frame to show, so a slow video never fades in as a blank. */
+  /* Side-project cards swap their plate for a shot of the game while hovered:
+     the same logo in the same spot, so only the background changes. */
   .work-card__preview {
     display: block;
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.2s ease;
     pointer-events: none;
   }
 
-  .work-card.is-previewing .work-card__preview {
+  .work-card:hover .work-card__preview {
     opacity: 1;
   }
 
-  .work-card__preview video,
   .work-card__preview .work-card__still {
     position: absolute;
     inset: 0;
@@ -266,15 +263,6 @@
     z-index: 2;
     height: 100%;
     filter: drop-shadow(0 4px 14px rgb(0 0 0 / 0.35));
-  }
-
-  .work-card__still {
-    transform: scale(1.02);
-    transition: transform 8s cubic-bezier(0.2, 0.6, 0.3, 1);
-  }
-
-  .work-card.is-previewing .work-card__still {
-    transform: scale(1.12) translate(-2%, 1%);
   }
 
   /* Cards on both sides push away from the hovered one by the same amount, so
@@ -311,15 +299,6 @@
   .work-card:has(+ .work-card + .work-card + .work-card:hover) {
     --shift: -2.5%;
     transition-delay: 90ms;
-  }
-}
-
-/* The still holds still; the video shows its first frame (app.js skips play). */
-@media (prefers-reduced-motion: reduce) {
-  .work-card__still,
-  .work-card.is-previewing .work-card__still {
-    transform: none;
-    transition: none;
   }
 }
 
