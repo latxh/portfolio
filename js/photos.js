@@ -22,8 +22,20 @@
 
   const VIDEO = /\.(mp4|mov|webm)$/i;
 
+  const afterPageLoad = (fn) => {
+    if (document.readyState === "complete") fn();
+    else window.addEventListener("load", fn, { once: true });
+  };
+
   // One column on a phone, two at up to ~432px each above it (see photos.css).
-  const GRID_SIZES = "(max-width: 670px) 100vw, 432px";
+  // The phone figure is deliberately two-thirds of the real width: that caps a
+  // 3x phone at about 2x, so it takes the 900px grid copy instead of the full
+  // 2000px photo — three times the bytes for detail nobody can see at that size.
+  const GRID_SIZES = "(max-width: 670px) 67vw, 432px";
+  // The first two items are on screen at load in both layouts: they skip lazy
+  // loading, which would otherwise hold them back until layout, and the first
+  // photo (the largest paint) is fetched ahead of everything else.
+  const EAGER = 2;
   const thumbFor = (src) => src.replace(/([^/]+)$/, "thumbs/$1");
 
   const grid = document.getElementById("photos-grid");
@@ -40,7 +52,7 @@
   const metaLine = (item) => [item.date, item.location].filter(Boolean).join(" · ");
 
   // One builder for both the grid and the lightbox, so the two can't drift.
-  const buildMedia = (item, { full = false } = {}) => {
+  const buildMedia = (item, { full = false, index = Infinity } = {}) => {
     const isVideo = VIDEO.test(item.src);
     const media = document.createElement(isVideo ? "video" : "img");
     const markLoaded = () => media.classList.add("is-loaded");
@@ -59,8 +71,22 @@
       media.playsInline = true;
       media.setAttribute("playsinline", "");
       media.setAttribute("aria-label", item.caption);
+      // The grid tile is at most ~430 CSS px wide, so it plays a 960px copy
+      // with a still of its first frame to show while that arrives; the
+      // lightbox plays the full one.
+      if (!full) {
+        media.poster = thumbFor(item.src).replace(VIDEO, "-poster.webp");
+        // Reveal as soon as the poster is in, rather than waiting on the video.
+        const poster = new Image();
+        poster.onload = markLoaded;
+        poster.src = media.poster;
+      }
       // autoplaying motion should be opt-out — offer controls instead
-      if (allowMotion) {
+      if (allowMotion && !full) {
+        // The grid copy waits for the page to finish loading, so it doesn't
+        // compete with the photos for bandwidth; its poster stands in until then.
+        media.preload = "none";
+      } else if (allowMotion) {
         media.autoplay = true;
         media.preload = "auto";
       } else {
@@ -74,20 +100,27 @@
       media.addEventListener("loadedmetadata", markLoaded);
       media.addEventListener("loadeddata", markLoaded);
 
-      media.src = item.src;
+      media.src = full ? item.src : thumbFor(item.src);
       if (media.readyState >= 1) markLoaded();
 
       // autoplay can still be refused (Low Power Mode, per-site settings) — fall
       // back to controls so the photo is playable rather than a frozen frame.
-      if (allowMotion) {
+      const start = () => {
+        media.preload = "auto";
         const started = media.play();
         if (started) started.catch(() => { media.controls = true; });
-      }
+      };
+      if (allowMotion && full) start();
+      else if (allowMotion) afterPageLoad(start);
     } else {
       media.alt = item.caption;
       media.decoding = "async";
       if (!full) {
-        media.loading = "lazy";
+        if (index < EAGER) {
+          if (index === PHOTOS.findIndex((p) => !VIDEO.test(p.src))) media.fetchPriority = "high";
+        } else {
+          media.loading = "lazy";
+        }
         // The grid never shows a photo wider than a column, so it offers the
         // 900px thumb alongside the full copy and lets the browser pick by
         // density; the lightbox always takes the full one. Both are written by
@@ -147,7 +180,7 @@
 
   /* Grid ------------------------------------------------------------------- */
 
-  const buildCard = (item) => {
+  const buildCard = (item, index) => {
     const fig = document.createElement("figure");
     fig.className = "photo-item";
 
@@ -161,7 +194,7 @@
     const frame = document.createElement("div");
     frame.className = "photo-frame";
     if (item.width && item.height) frame.style.aspectRatio = `${item.width} / ${item.height}`;
-    frame.appendChild(buildMedia(item));
+    frame.appendChild(buildMedia(item, { index }));
     trigger.appendChild(frame);
     fig.appendChild(trigger);
 
@@ -196,7 +229,7 @@
       return column;
     });
 
-    PHOTOS.forEach((item, i) => columns[i % count].appendChild(buildCard(item)));
+    PHOTOS.forEach((item, i) => columns[i % count].appendChild(buildCard(item, i)));
     grid.replaceChildren(...columns);
   };
 
