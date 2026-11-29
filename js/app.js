@@ -8,151 +8,151 @@ const MESSAGE_LIST = [
 const MUSIC_LIST = [
   [
     "https://www.youtube.com/watch?v=X0WVU2xoD2o",
-    "/assets/album-art/90210.png",
+    "/assets/album-art/90210.webp",
     "90210",
     "by Travis Scott",
   ],
   [
     "https://www.youtube.com/watch?v=dMV31MWIjLE",
-    "/assets/album-art/pyramids.png",
+    "/assets/album-art/pyramids.webp",
     "Pyramids",
     "by Frank Ocean",
   ],
   [
     "https://www.youtube.com/watch?v=y32ejtuxSjM",
-    "/assets/album-art/pyt.png",
+    "/assets/album-art/pyt.webp",
     "P.Y.T.",
     "by Michael Jackson",
   ],
   [
     "https://www.youtube.com/watch?v=P891n88xOCc",
-    "/assets/album-art/zeta-halo.png",
+    "/assets/album-art/zeta-halo.webp",
     "Zeta Halo",
     "by Curtis Schweitzer",
   ],
   [
     "https://www.youtube.com/watch?v=eMGRt0A9Yns",
-    "/assets/album-art/mice-on-venus.png",
+    "/assets/album-art/mice-on-venus.webp",
     "Mice on Venus",
     "by C418",
   ],
   [
     "https://www.youtube.com/watch?v=dGgBzSfgVsA",
-    "/assets/album-art/drive-me-crazy.png",
+    "/assets/album-art/drive-me-crazy.webp",
     "drive ME crazy!",
     "by Lil Yachty",
   ],
   [
     "https://www.youtube.com/watch?v=XEolg577-DA",
-    "/assets/album-art/mr-rager.png",
+    "/assets/album-art/mr-rager.webp",
     "Mr.Rager",
     "by Kid Cudi",
   ],
   [
     "https://www.youtube.com/watch?v=LmbC_aqI4no",
-    "/assets/album-art/summer-sixteen.png",
+    "/assets/album-art/summer-sixteen.webp",
     "Summer Sixteen",
     "by Drake",
   ],
   [
     "https://www.youtube.com/watch?v=SB0GxBSFUJk",
-    "/assets/album-art/seek-and-destroy.png",
+    "/assets/album-art/seek-and-destroy.webp",
     "Seek & Destroy",
     "by SZA",
   ],
   [
     "https://www.youtube.com/watch?v=MRMhH1mnEg4",
-    "/assets/album-art/father-stretch-my-hands.png",
+    "/assets/album-art/father-stretch-my-hands.webp",
     "Father Stretch My Hands",
     "by Sunday Service",
   ],
   [
     "https://www.youtube.com/watch?v=h_VCgsWLmY4",
-    "/assets/album-art/reminder.png",
+    "/assets/album-art/reminder.webp",
     "Reminder",
     "by The Weeknd",
   ],
   [
     "https://www.youtube.com/watch?v=2nR1zrNzgcY",
-    "/assets/album-art/fein.png",
+    "/assets/album-art/fein.webp",
     "FE!N",
     "by Travis Scott",
   ],
   [
     "https://www.youtube.com/watch?v=_h2WpMH_q-I",
-    "/assets/album-art/devil-in-a-new-dress.png",
+    "/assets/album-art/devil-in-a-new-dress.webp",
     "Devil in a New Dress",
     "by Kanye",
   ],
   [
     "https://www.youtube.com/watch?v=SNCqYFYMkT8",
-    "/assets/album-art/whatever-works.png",
+    "/assets/album-art/whatever-works.webp",
     "Whatever Works",
     "by Kanye",
   ],
   [
     "https://www.youtube.com/watch?v=WSSShAOKYfo",
-    "/assets/album-art/consideration.png",
+    "/assets/album-art/consideration.webp",
     "Consideration",
     "by Rihanna",
   ],
   [
     "https://www.youtube.com/watch?v=FTIvFD7TCVg",
-    "/assets/album-art/everything-is-romantic.png",
+    "/assets/album-art/everything-is-romantic.webp",
     "Everything is Romantic",
     "by Charli XCX",
   ],
   [
     "https://www.youtube.com/watch?v=-gc1O5VImyY",
-    "/assets/album-art/christmas-and-chill.png",
+    "/assets/album-art/christmas-and-chill.webp",
     "Christmas & Chill",
     "by Ariana Grande",
   ],
   [
     "https://www.youtube.com/watch?v=SHP-xh5NnVs",
-    "/assets/album-art/toronto-2014.png",
+    "/assets/album-art/toronto-2014.webp",
     "Toronto 2014",
     "by Daniel Caesar",
   ],
   [
     "https://www.youtube.com/watch?v=e0JhRAxlQ1I",
-    "/assets/album-art/imperfect-for-you.png",
+    "/assets/album-art/imperfect-for-you.webp",
     "Imperfect For You",
     "by Ariana Grande",
   ],
   [
     "https://www.youtube.com/watch?v=Q86_nlRoIGw",
-    "/assets/album-art/hello-miss-johnson.png",
+    "/assets/album-art/hello-miss-johnson.webp",
     "Hello Miss Johnson",
     "by Jack Harlow",
   ],
   [
     "https://www.youtube.com/watch?v=72wCf0yG9Wo",
-    "/assets/album-art/through-the-sea-of-time.png",
+    "/assets/album-art/through-the-sea-of-time.webp",
     "Through the Sea of Time",
     "by Arata Iiyoshi",
   ],
   [
     "https://www.youtube.com/watch?v=8O01B5BN298",
-    "/assets/album-art/1942.png",
+    "/assets/album-art/1942.webp",
     "1942",
     "by NEMZZZ",
   ],
   [
     "https://www.youtube.com/watch?v=X2DTROC4JCI",
-    "/assets/album-art/solo.png",
+    "/assets/album-art/solo.webp",
     "Solo",
     "by Future",
   ],
   [
     "https://www.youtube.com/watch?v=i-DK2XUsKuw",
-    "/assets/album-art/spiderman-superman.png",
+    "/assets/album-art/spiderman-superman.webp",
     "Spiderman Superman",
     "by PartyNextDoor",
   ],
   [
     "https://www.youtube.com/watch?v=K9OzeJauM0Q",
-    "/assets/album-art/trini-2-de-bone.png",
+    "/assets/album-art/trini-2-de-bone.webp",
     "Trini 2 De Bone",
     "by David Rudder",
   ],
@@ -384,6 +384,38 @@ const initTheme = () => {
   });
 };
 
+// The side-project hover shots are only seen on hover, so they hold back
+// (data-src) until the page has finished loading and the browser is idle —
+// or until the card is pointed at, whichever comes first. Phones never load
+// them: the preview isn't shown without hover.
+const initWorkPreviews = () => {
+  const shots = document.querySelectorAll(".work-card__still[data-src]");
+  if (!shots.length) return;
+  const fine = window.matchMedia("(hover: hover) and (min-width: 671px)");
+
+  const load = (img) => {
+    if (!img.dataset.src) return;
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  };
+  const loadAll = () => {
+    if (fine.matches) shots.forEach(load);
+  };
+
+  shots.forEach((img) => {
+    img.closest(".work-card").addEventListener("pointerenter", () => {
+      if (fine.matches) load(img);
+    });
+  });
+
+  const whenIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+  const afterLoad = () => whenIdle(loadAll, { timeout: 2000 });
+  if (document.readyState === "complete") afterLoad();
+  else window.addEventListener("load", afterLoad, { once: true });
+  // A window widened past the phone layout later still gets them.
+  fine.addEventListener("change", loadAll);
+};
+
 const initPillNav = () => {
   document.querySelectorAll(".pill-nav").forEach((pill) => {
     const tabs = pill.querySelectorAll(".pill-tab");
@@ -540,6 +572,7 @@ const initPillNav = () => {
 };
 
 initTheme();
+initWorkPreviews();
 initPillNav();
 initFooterYear();
 initRandomMessage();

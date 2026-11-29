@@ -126,10 +126,8 @@
                 loading="lazy" decoding="async" />
             </picture>
             <span class="work-card__preview" aria-hidden="true">
-              <img class="work-card__still" src="assets/games/bloom-preview.webp" alt=""
-                width="1400" height="700" loading="lazy" decoding="async" />
-              <img class="work-card__logo" src="assets/games/bloom-wide-logo.webp" alt=""
-                width="1600" height="800" loading="lazy" decoding="async" />
+              <img class="work-card__still" data-src="assets/games/bloom-preview.webp" alt=""
+                width="1200" height="600" decoding="async" />
             </span>
           </span>
           <span class="tool-tip">Bloom</span>
@@ -145,10 +143,8 @@
                 loading="lazy" decoding="async" />
             </picture>
             <span class="work-card__preview" aria-hidden="true">
-              <img class="work-card__still" src="assets/games/daily-divot-preview.webp" alt=""
-                width="1400" height="700" loading="lazy" decoding="async" />
-              <img class="work-card__logo" src="assets/games/daily-divot-wide-logo.webp" alt=""
-                width="1600" height="800" loading="lazy" decoding="async" />
+              <img class="work-card__still" data-src="assets/games/daily-divot-preview.webp" alt=""
+                width="1200" height="600" decoding="async" />
             </span>
           </span>
           <span class="tool-tip">Daily Divot</span>
@@ -251,7 +247,41 @@
   </footer>
 
   <script src="js/app.js"></script>
-  <script src="/js/time-machine.js" defer></script>
+  <!-- The time machine is only needed once someone reaches for it, so it loads
+       after the page has finished, or as soon as its toggle is pointed at or
+       focused. A click that beats it there is replayed once it has mounted. -->
+  <script>
+    (function () {
+      var toggle = document.querySelector(".year-toggle");
+      var state = 0; // 0 not asked for, 1 loading, 2 mounted
+      var replay = false;
+      function load() {
+        if (state) return;
+        state = 1;
+        var script = document.createElement("script");
+        script.src = "/js/time-machine.js";
+        script.onload = function () {
+          state = 2;
+          if (replay && toggle) toggle.click();
+        };
+        document.body.appendChild(script);
+      }
+      if (toggle) {
+        toggle.addEventListener("pointerenter", load);
+        toggle.addEventListener("focus", load);
+        toggle.addEventListener("click", function (event) {
+          if (state === 2) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          replay = true;
+          load();
+        }, true);
+      }
+      window.addEventListener("load", function () {
+        (window.requestIdleCallback || setTimeout)(load);
+      });
+    })();
+  </script>
 </body>
 
 </html>
