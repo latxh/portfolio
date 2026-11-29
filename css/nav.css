@@ -1,6 +1,6 @@
 nav {
   position: relative;
-  z-index: 10;
+  z-index: var(--z-nav);
   gap: 8px;
   justify-content: center;
 }
@@ -23,9 +23,9 @@ nav {
   align-items: center;
   gap: 2px;
   padding: 4px;
-  border-radius: 48px;
+  border-radius: var(--radius-pill);
   background-color: var(--surface-solid);
-  box-shadow: 0 8px 24px var(--shadow);
+  box-shadow: var(--shadow-md);
 }
 
 /* Hover-capable devices get the glass surface. */
@@ -63,11 +63,11 @@ nav {
   height: 40px;
   padding: 0;
   border: none;
-  border-radius: 48px;
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--font-2);
+  color: var(--color-text-muted);
   cursor: pointer;
-  transition: color 0.2s;
+  transition: color var(--duration-fade);
 }
 
 :root.has-js .theme-toggle,
@@ -75,9 +75,13 @@ nav {
   display: inline-flex;
 }
 
-.theme-toggle:hover,
-.year-toggle:hover {
-  color: var(--font-1);
+/* Hover colours are mouse-only throughout the pill: on touch a tap would
+   leave the control lit. */
+@media (hover: hover) {
+  .theme-toggle:hover,
+  .year-toggle:hover {
+    color: var(--color-text);
+  }
 }
 
 /* The focus ring is the site-wide one — see :focus-visible in core-styles.css.
@@ -123,7 +127,7 @@ nav {
   .theme-icon,
   .year-icon {
     transition: opacity 0.3s ease,
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.45s var(--ease-spring);
   }
 }
 
@@ -162,8 +166,10 @@ nav {
    Hidden by default and restored only where there is a real pointer — the same
    gate the glass surface uses, and matching the archived pill, whose notes are
    mouseenter-driven and so never appear on touch either. */
+/* 14px from the control is 10px from the pill's edge (it pads the controls by
+   4px) — the same gap every other tooltip keeps from what it labels. */
 .pill-nav .tool-tip {
-  top: calc(100% + 12px);
+  top: calc(100% + 14px);
   display: none;
 }
 
@@ -193,10 +199,17 @@ nav {
   height: 40px;
   width: 0;
   opacity: 0;
-  border-radius: 48px;
+  border-radius: var(--radius-pill);
   background-color: var(--surface-active);
-  transition: transform 0.25s ease, width 0.25s ease, opacity 0.2s ease;
+  transition: transform 0.25s ease, width 0.25s ease, opacity var(--duration-fade) ease;
   pointer-events: none;
+}
+
+/* Under reduced motion the fill fades between controls instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .pill-indicator {
+    transition: opacity var(--duration-fade) ease;
+  }
 }
 
 .pill-indicator.no-transition {
@@ -219,14 +232,19 @@ nav {
   border: none;
   background: transparent;
   cursor: pointer;
-  border-radius: 48px;
-  color: var(--font-2);
-  transition: color 0.2s;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  transition: color var(--duration-fade);
 }
 
-.pill-tab:hover,
 .pill-tab.active {
-  color: var(--font-1);
+  color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .pill-tab:hover {
+    color: var(--color-text);
+  }
 }
 
 /* Only one thing in the pill looks lit at a time. Two things can be lit on
@@ -244,8 +262,13 @@ nav {
 
    Scoped to a hovered control rather than :hover on the pill itself, so
    crossing the few pixels of padding between icons doesn't flicker it. */
-.pill-nav:has(:is(.pill-tab, .theme-toggle, .year-toggle, .year-item):hover)
-  .pill-tab.active:not(:hover),
+@media (hover: hover) {
+  .pill-nav:has(:is(.pill-tab, .theme-toggle, .year-toggle, .year-item):hover)
+    .pill-tab.active:not(:hover) {
+    color: var(--color-text-muted);
+  }
+}
+
 /* While the run is open the tabs are folding away behind it, so the active one
    should not still read as where you are. */
 .pill-nav:has([aria-expanded="true"]) .pill-tab.active:not(:hover),
@@ -255,7 +278,7 @@ nav {
    out again. Added only if the dim was already showing, and dropped the moment
    the swap ends, at which point :hover takes the state back over. */
 .pill-nav.is-hover-held .pill-tab.active {
-  color: var(--font-2);
+  color: var(--color-text-muted);
 }
 
 .pill-icon {
@@ -290,6 +313,5 @@ nav {
     max-width: calc(100vw - 24px);
     margin: 0 auto;
     padding: 0;
-    z-index: 100;
   }
 }

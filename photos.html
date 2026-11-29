@@ -26,7 +26,7 @@
           : "light";
     })();
   </script>
-  <script src="js/analytics.js" async></script>
+  <script src="js/analytics.js?v=20261129c" async></script>
   <meta name="description" content="Building thoughtful digital products and capturing life along the way." />
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -43,11 +43,13 @@
   <link rel="preload" href="/fonts/LatchRegular.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="stylesheet" type="text/css" href="css/core-styles.css" />
-  <link rel="stylesheet" type="text/css" href="css/nav.css" />
-  <link rel="stylesheet" type="text/css" href="css/time-machine.css" />
-  <link rel="stylesheet" type="text/css" href="css/tooltip.css" />
-  <link rel="stylesheet" type="text/css" href="css/photos.css" />
+  <link rel="stylesheet" type="text/css" href="css/core-styles.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="css/nav.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="css/time-machine.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="css/tooltip.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="css/photos.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="css/footer.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="css/music.css?v=20261129c" />
 </head>
 
 <body class="photos-page">
@@ -95,6 +97,49 @@
     </main>
   </div>
 
+  <footer id="footer">
+    <div class="footer-wrapper">
+      <div class="footer-space">
+        <div class="social-links">
+          <p class="social-links-header">Contact me</p>
+          <a href="https://www.linkedin.com/in/brian-latchman/" target="_blank" rel="noopener" class="social-link">
+            <p>Linkedin</p>
+          </a>
+          <a href="https://www.instagram.com/latxhman/" target="_blank" rel="noopener" class="social-link">
+            <p>Instagram</p>
+          </a>
+          <a href="https://github.com/latxh/" target="_blank" rel="noopener" class="social-link">
+            <p>Github</p>
+          </a>
+          <a class="social-link" tabindex="0" onclick="copyEmail(this)"
+            onkeydown="if(event.key==='Enter')copyEmail(this)">
+            <p>Email</p>
+          </a>
+        </div>
+
+        <div class="rand-text">
+          <p id="random-message" class="clamp-text"></p>
+          <p class="footer-year">2026 TM</p>
+        </div>
+      </div>
+
+      <div class="card-stack-container">
+        <a id="music-card-1" class="music-card card-1" target="_blank" rel="noopener">
+          <img id="album-cover-1" alt="Album art" width="120" height="120" loading="lazy" decoding="async" />
+          <div id="music-tooltip-1" class="tool-tip is-above">Song 1</div>
+        </a>
+        <a id="music-card-2" class="music-card card-2" target="_blank" rel="noopener">
+          <img id="album-cover-2" alt="Album art" width="120" height="120" loading="lazy" decoding="async" />
+          <div id="music-tooltip-2" class="tool-tip is-above">Song 2</div>
+        </a>
+        <a id="music-card-3" class="music-card card-3" target="_blank" rel="noopener">
+          <img id="album-cover-3" alt="Album art" width="120" height="120" loading="lazy" decoding="async" />
+          <div id="music-tooltip-3" class="tool-tip is-above">Song 3</div>
+        </a>
+      </div>
+    </div>
+  </footer>
+
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" tabindex="-1" hidden>
     <figure class="lightbox-card">
       <div id="lightbox-frame" class="lightbox-frame"></div>
@@ -105,8 +150,8 @@
     </figure>
   </div>
 
-  <script src="js/app.js"></script>
-  <script src="js/photos.js"></script>
+  <script src="js/app.js?v=20261129c"></script>
+  <script src="js/photos.js?v=20261129c"></script>
   <!-- The time machine is only needed once someone reaches for it, so it loads
        after the page has finished, or as soon as its toggle is pointed at or
        focused. A click that beats it there is replayed once it has mounted. -->
@@ -119,7 +164,7 @@
         if (state) return;
         state = 1;
         var script = document.createElement("script");
-        script.src = "/js/time-machine.js";
+        script.src = "/js/time-machine.js?v=20261129c";
         script.onload = function () {
           state = 2;
           if (replay && toggle) toggle.click();

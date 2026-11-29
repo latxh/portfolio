@@ -30,7 +30,7 @@
 .fold-slot,
 .years-slot {
   display: grid;
-  transition: grid-template-columns 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-columns 0.34s var(--ease-spring);
 }
 
 .fold-slot {
@@ -113,18 +113,23 @@
   justify-content: center;
   height: 40px;
   padding: 0 12px;
-  border-radius: 48px;
-  color: var(--font-2);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
   font-size: var(--text-label);
   font-variant-numeric: tabular-nums;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.2s;
+  transition: color var(--duration-fade);
 }
 
-.year-item:hover,
 .year-item[aria-current="true"] {
-  color: var(--font-1);
+  color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .year-item:hover {
+    color: var(--color-text);
+  }
 }
 
 /* The fill is the only marker of where you are, and it follows the pointer — so

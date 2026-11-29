@@ -26,7 +26,7 @@
           : "light";
     })();
   </script>
-  <script src="/js/analytics.js" async></script>
+  <script src="/js/analytics.js?v=20261129c" async></script>
   <meta name="description" content="Building thoughtful digital products and capturing life along the way." />
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -47,13 +47,13 @@
        would render unstyled. -->
   <link rel="preload" href="/fonts/LatchRegular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
-  <link rel="stylesheet" type="text/css" href="/css/core-styles.css" />
-  <link rel="stylesheet" type="text/css" href="/css/nav.css" />
-  <link rel="stylesheet" type="text/css" href="/css/time-machine.css" />
-  <link rel="stylesheet" type="text/css" href="/css/tooltip.css" />
-  <link rel="stylesheet" type="text/css" href="/css/main.css" />
-  <link rel="stylesheet" type="text/css" href="/css/footer.css" />
-  <link rel="stylesheet" type="text/css" href="/css/music.css" />
+  <link rel="stylesheet" type="text/css" href="/css/core-styles.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="/css/nav.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="/css/time-machine.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="/css/tooltip.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="/css/main.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="/css/footer.css?v=20261129c" />
+  <link rel="stylesheet" type="text/css" href="/css/music.css?v=20261129c" />
 </head>
 
 <body class="home-page">
@@ -103,7 +103,7 @@
     </div>
 
     <main>
-      <div class="new-work-label">
+      <div class="section-label">
         <h2>Created by me</h2>
       </div>
 
@@ -143,7 +143,7 @@
         </a>
       </div>
 
-      <div class="new-work-label">
+      <div class="section-label">
         <h2>Teams I’ve been a part of</h2>
       </div>
 
@@ -197,7 +197,7 @@
 
   <footer id="footer">
     <div class="footer-wrapper">
-      <div class="footer-space bot-space">
+      <div class="footer-space">
         <div class="social-links">
           <p class="social-links-header">Contact me</p>
           <a href="https://www.linkedin.com/in/brian-latchman/" target="_blank" rel="noopener" class="social-link">
@@ -217,7 +217,7 @@
 
         <div class="rand-text">
           <p id="random-message" class="clamp-text"></p>
-          <p class="tm">2026 TM</p>
+          <p class="footer-year">2026 TM</p>
         </div>
       </div>
 
@@ -238,7 +238,7 @@
     </div>
   </footer>
 
-  <script src="/js/app.js"></script>
+  <script src="/js/app.js?v=20261129c"></script>
   <!-- The time machine is only needed once someone reaches for it, so it loads
        after the page has finished, or as soon as its toggle is pointed at or
        focused. A click that beats it there is replayed once it has mounted. -->
@@ -251,7 +251,7 @@
         if (state) return;
         state = 1;
         var script = document.createElement("script");
-        script.src = "/js/time-machine.js";
+        script.src = "/js/time-machine.js?v=20261129c";
         script.onload = function () {
           state = 2;
           if (replay && toggle) toggle.click();

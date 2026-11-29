@@ -7,7 +7,7 @@
   max-width: 912px;
   align-self: center;
   margin-top: 24px;
-  margin-bottom: 248px;
+  margin-bottom: 40px;
 }
 
 /* 16px rhythm throughout, matching the <hr size="16px"> the old hero used to
@@ -28,15 +28,18 @@
 .top-content h1,
 .top-content .intro,
 .name-logo {
-  color: var(--font-1);
-  transition: color 0.25s ease;
+  color: var(--color-text);
+  transition: color var(--duration-fade) ease;
 }
 
 /* Hovering Meta dims the copy around it — the link holds primary, so it
-   resolves out of the paragraph instead of the usual link-brightens move. */
-.top-content:has(.name-logo:hover) h1,
-.top-content:has(.name-logo:hover) .intro {
-  color: var(--font-2);
+   resolves out of the paragraph instead of the usual link-brightens move.
+   Mouse only: on touch a tap would leave the paragraph dimmed. */
+@media (hover: hover) {
+  .top-content:has(.name-logo:hover) h1,
+  .top-content:has(.name-logo:hover) .intro {
+    color: var(--color-text-muted);
+  }
 }
 
 .intro + .intro {
@@ -49,35 +52,20 @@
    descenders and the following cap height — so the two just touch. Opening the
    leading to 1.6 buys back the 6px as clear space. Only the intro needs it; the
    h1 is a single line, where leading doesn't show. */
-@media only screen and (max-width: 670px) {
+@media (max-width: 670px) {
   .intro {
     line-height: 1.6;
   }
 }
 
-.bot-space {
-  margin-bottom: 64px;
-}
-
-.new-work-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.section-label {
   margin-bottom: 24px;
-}
-
-.new-work-label h2 {
-  margin: 0;
 }
 
 /* A second row's heading sits further from the fan above it, so the two rows
    read as separate groups rather than one stack. */
-.work-fan + .new-work-label {
+.work-fan + .section-label {
   margin-top: 112px;
-}
-
-.tm {
-  color: var(--font-2);
 }
 
 /* Work — a fanned row of square logo cards. Tilt, stagger, frame thickness
@@ -109,13 +97,13 @@
   flex: 0 0 26.5%;
   aspect-ratio: 1 / 1;
   padding: 0.65%;
-  background-color: var(--work-background);
+  background-color: var(--surface);
   border-radius: 8%;
-  box-shadow: 0 8px 24px var(--shadow);
+  box-shadow: var(--shadow-md);
   transform: translateX(var(--shift)) rotate(var(--tilt))
     translateY(calc(var(--stagger) + var(--lift))) scale(var(--pop));
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease;
+  transition: transform var(--duration-move) var(--ease-spring),
+    box-shadow var(--duration-move) ease;
 }
 
 .work-card + .work-card {
@@ -126,6 +114,11 @@
    break the square. The img inside it carries the sizing. */
 .work-card picture {
   display: block;
+}
+
+.work-card__media,
+.work-card picture,
+.work-card img {
   border-radius: 6%;
 }
 
@@ -135,7 +128,6 @@
   display: block;
   position: relative;
   overflow: hidden;
-  border-radius: 6%;
 }
 
 /* Only exists where it can be hovered: phones never fetch the shots. */
@@ -151,7 +143,6 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
-  border-radius: 6%;
   object-fit: cover;
   user-select: none;
   -webkit-user-select: none;
@@ -189,7 +180,7 @@
    square card is 26.5% of the row. Radii are split per axis to keep the
    corners round, and the tilts are gentler: the same angle swings a card twice
    as wide twice as far. Desktop only — phones stack every card as a banner. */
-@media only screen and (min-width: 671px) {
+@media (min-width: 671px) {
   .work-fan--games .work-card {
     flex-basis: 51%;
     aspect-ratio: 2 / 1;
@@ -215,12 +206,13 @@
 }
 
 /* Width-scoped as well as hover-scoped: a narrow desktop window still matches
-   (hover: hover), and cards sliding sideways looks wrong in the 2x2 grid. */
+   (hover: hover), and cards sliding sideways looks wrong in the stacked phone
+   layout. Keyboard focus gets the same lift and ripple as the pointer. */
 @media (hover: hover) and (min-width: 671px) {
-  .work-card:hover {
+  .work-card:is(:hover, :focus-visible) {
     --lift: -10px;
     --pop: 1.03;
-    box-shadow: 0 18px 40px var(--shadow);
+    box-shadow: var(--shadow-lg);
     z-index: 5;
   }
 
@@ -233,11 +225,11 @@
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: opacity var(--duration-fade) ease;
     pointer-events: none;
   }
 
-  .work-card:hover .work-card__preview {
+  .work-card:is(:hover, :focus-visible) .work-card__preview {
     opacity: 1;
   }
 
@@ -258,37 +250,49 @@
      :has(), since CSS has no previous-sibling combinator — the same approach
      music.css uses for its stack. Each selector matches exactly one distance,
      so the two directions never collide. */
-  .work-card:hover + .work-card {
+  .work-card:is(:hover, :focus-visible) + .work-card {
     --shift: 7%;
   }
 
-  .work-card:hover + .work-card + .work-card {
+  .work-card:is(:hover, :focus-visible) + .work-card + .work-card {
     --shift: 4.5%;
     transition-delay: 45ms;
   }
 
-  .work-card:hover + .work-card + .work-card + .work-card {
+  .work-card:is(:hover, :focus-visible) + .work-card + .work-card + .work-card {
     --shift: 2.5%;
     transition-delay: 90ms;
   }
 
-  .work-card:has(+ .work-card:hover) {
+  .work-card:has(+ .work-card:is(:hover, :focus-visible)) {
     --shift: -7%;
   }
 
-  .work-card:has(+ .work-card + .work-card:hover) {
+  .work-card:has(+ .work-card + .work-card:is(:hover, :focus-visible)) {
     --shift: -4.5%;
     transition-delay: 45ms;
   }
 
-  .work-card:has(+ .work-card + .work-card + .work-card:hover) {
+  .work-card:has(+ .work-card + .work-card + .work-card:is(:hover, :focus-visible)) {
     --shift: -2.5%;
     transition-delay: 90ms;
   }
 }
 
+/* Under reduced motion the cards hold still: no lift, pop or ripple. The
+   shadow still deepens on hover, so the card under the pointer is clear. */
+@media (prefers-reduced-motion: reduce) {
+  /* !important because the ripple's :has() selectors outrank any plain one. */
+  .work-card {
+    --lift: 0px !important;
+    --pop: 1 !important;
+    --shift: 0% !important;
+    transition: box-shadow var(--duration-move) ease;
+  }
+}
+
 /* Four tilted cards get too small to read on a phone — stack them full width. */
-@media only screen and (max-width: 670px) {
+@media (max-width: 670px) {
   .work-fan {
     display: grid;
     grid-template-columns: 1fr;
@@ -296,7 +300,7 @@
     margin-bottom: 32px;
   }
 
-  .work-fan + .new-work-label {
+  .work-fan + .section-label {
     margin-top: 40px;
   }
 
@@ -323,12 +327,14 @@
      Radius has to leave percentages behind here. 8% of a rectangle is 8% of the
      width horizontally and 8% of the height vertically, which draws an ellipse
      at the corners; the same reason photos.css sizes its card radius in px. */
+  /* Laid flat on a phone: stacked full width, a shadow only adds noise. */
   .work-card {
     flex: none;
     padding: 7px;
     aspect-ratio: auto;
     height: 240px;
     border-radius: 24px;
+    box-shadow: none;
   }
 
   /* The plate fills the card and crops, rather than setting the card's height
@@ -349,42 +355,10 @@
     --stagger: 0%;
   }
 
-  /* Nothing can be hovered, so the label is always on — set into the card's
-     bottom-left corner. With nothing to dismiss it, it reads as a caption
-     rather than a tooltip, so the chrome comes off: the surface and its shadow
-     only existed to lift a floating white label off the near-white page, and
-     this one is neither floating nor over the page.
-
-     It sits directly on the artwork now the plate fills the card, so the corner
-     it lands in was checked rather than assumed: across all twelve plates the
-     region under the label is background rather than mark, and the weakest
-     contrast against the label colour is 13.6:1. Comfortably AAA in both
-     themes, which is why it can go without a scrim.
-
-     The inset is carried as padding rather than folded into the offsets, so the
-     label stays a self-contained box: the two together put the text 20px in
-     from the card's left edge and 18px up from its bottom, which is 13px and
-     11px clear of the artwork inside the 7px frame. Bottom runs a touch tighter
-     than left on purpose — the line box carries its own descender space below
-     the text, so equal numbers would sit optically low.
-
-     min-width is dropped so the box hugs its text; the 60px floor exists to
-     stop a short tooltip looking mean against its surface, and there is no
-     surface here. */
+  /* No labels on a phone: the logos speak for themselves, and each card's
+     aria-label still names it for screen readers. */
   .work-card .tool-tip {
-    top: auto;
-    bottom: 6px;
-    left: 6px;
-    min-width: 0;
-    padding: 12px 14px;
-    translate: none;
-    background-color: transparent;
-    box-shadow: none;
-    font-size: var(--text-title);
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-    transition: none;
+    display: none;
   }
 
   .work-card + .work-card {

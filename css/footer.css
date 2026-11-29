@@ -8,7 +8,7 @@ footer {
   padding: 24px 0 0 0;
 }
 
-@media only screen and (max-width: 670px) {
+@media (max-width: 670px) {
   .footer-wrapper {
     padding-top: 64px;
   }
@@ -17,48 +17,62 @@ footer {
 .rand-text {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   text-align: end;
 }
 
 .footer-space {
   display: flex;
   justify-content: space-between;
+  margin-bottom: 64px;
+}
+
+.footer-year {
+  color: var(--color-text-muted);
 }
 
 .social-links {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 16px;
 }
 
 /* Pill-shaped hit targets that cost no layout. The padding grows the target
    to ~34px; the matching negative margin pulls the box back to the text's
    original size, so the flex gaps and the footer's footprint are unchanged —
-   the pill just expands into the gap it already had. 7px vertical is the most
-   that fits without neighbouring targets overlapping. */
+   the pill just expands into the gap it already had. 8px vertical is the most
+   that fits the 16px gap without neighbouring targets overlapping. */
 .social-link {
-  padding: 7px 12px;
-  margin: -7px -12px;
-  border-radius: 48px;
-  transition: background-color 0.2s;
+  padding: 8px 12px;
+  margin: -8px -12px;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--duration-fade);
+}
+
+/* Keyboard focus lights the pill the way the pointer does. */
+.social-link:focus-visible {
+  background-color: var(--surface-active);
+}
+
+.social-link:focus-visible p {
+  color: var(--color-text);
 }
 
 @media (hover: hover) {
   .social-link:hover {
     background-color: var(--surface-active);
   }
+
+  .social-link:hover p {
+    color: var(--color-text);
+  }
 }
 
 .social-link p {
-  color: var(--font-2);
-  transition: color 0.2s ease, opacity 0.12s ease,
-    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.social-link:hover p {
-  color: var(--font-1);
+  color: var(--color-text-muted);
+  transition: color var(--duration-fade) ease, opacity 0.12s ease,
+    transform 0.18s var(--ease-spring);
 }
 
 /* Copy confirmation: the label lifts out, the new text rises in from below.
@@ -80,8 +94,4 @@ footer {
   .social-link p.is-entering {
     transform: none;
   }
-}
-
-.social-links-header {
-  margin-bottom: 2px;
 }
