@@ -73,7 +73,7 @@
 /* A second row's heading sits further from the fan above it, so the two rows
    read as separate groups rather than one stack. */
 .work-fan + .new-work-label {
-  margin-top: 64px;
+  margin-top: 112px;
 }
 
 .tm {
