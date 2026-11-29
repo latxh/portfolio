@@ -355,42 +355,10 @@
     --stagger: 0%;
   }
 
-  /* Nothing can be hovered, so the label is always on — set into the card's
-     bottom-left corner. With nothing to dismiss it, it reads as a caption
-     rather than a tooltip, so the chrome comes off: the surface and its shadow
-     only existed to lift a floating white label off the near-white page, and
-     this one is neither floating nor over the page.
-
-     It sits directly on the artwork now the plate fills the card, so the corner
-     it lands in was checked rather than assumed: across all twelve plates the
-     region under the label is background rather than mark, and the weakest
-     contrast against the label colour is 13.6:1. Comfortably AAA in both
-     themes, which is why it can go without a scrim.
-
-     The inset is carried as padding rather than folded into the offsets, so the
-     label stays a self-contained box: the two together put the text 20px in
-     from the card's left edge and 18px up from its bottom, which is 13px and
-     11px clear of the artwork inside the 7px frame. Bottom runs a touch tighter
-     than left on purpose — the line box carries its own descender space below
-     the text, so equal numbers would sit optically low.
-
-     min-width is dropped so the box hugs its text; the 60px floor exists to
-     stop a short tooltip looking mean against its surface, and there is no
-     surface here. */
+  /* No labels on a phone: the logos speak for themselves, and each card's
+     aria-label still names it for screen readers. */
   .work-card .tool-tip {
-    top: auto;
-    bottom: 6px;
-    left: 6px;
-    min-width: 0;
-    padding: 12px 14px;
-    translate: none;
-    background-color: transparent;
-    box-shadow: none;
-    font-size: var(--text-title);
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-    transition: none;
+    display: none;
   }
 
   .work-card + .work-card {
