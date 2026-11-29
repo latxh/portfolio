@@ -171,7 +171,7 @@
 }
 
 /* The side-projects row is two wide cards that span the same width as the four
-   above (2 × 51% less one 2% overlap), at the same height — so 2:1, since a
+   below (2 × 51% less one 2% overlap), at the same height — so 2:1, since a
    square card is 26.5% of the row. Radii are split per axis to keep the
    corners round, and the tilts are gentler: the same angle swings a card twice
    as wide twice as far. Desktop only — phones stack every card as a banner. */
