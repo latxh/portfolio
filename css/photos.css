@@ -22,15 +22,16 @@
   gap: 16px;
 }
 
-/* Same treatment as the work cards — white frame and soft shadow. Radius is in
-   px rather than the work cards' %, because a percentage radius on these tall,
-   variable-ratio photos would come out elliptical. */
+/* Same treatment as the work cards: a frame of surface around the photo, the
+   shared card corner, a resting shadow that deepens on hover or focus. */
 .photo-item {
+  --pad: 10px;
   margin: 0;
-  padding: 10px;
-  background-color: var(--work-background);
-  border-radius: 24px;
-  transition: box-shadow 0.3s ease;
+  padding: var(--pad);
+  background-color: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--duration-move) ease;
 }
 
 /* The card's media is a real button so Enter/Space and focus work, but it
@@ -41,29 +42,34 @@
   padding: 0;
   border: none;
   background: none;
-  border-radius: 24px;
   cursor: zoom-in;
 }
 
-/* Media carries the card's own radius rather than a concentric inner one, so
-   the two curves read as a single corner. */
+/* The photo is inset by the card's padding, so its corner is the card's less
+   that padding — concentric, like the work cards. The button carries the same
+   corner so the focus ring hugs the photo. */
+.photo-open,
+.photo-frame {
+  border-radius: calc(var(--radius-card) - var(--pad));
+}
+
 .photo-frame {
   background-color: var(--background);
-  border-radius: 24px;
   overflow: hidden;
 }
 
-/* Squircle corners where supported (Chromium 139+). The superellipse can carry a
-   much rounder corner without turning blobby, so it steps the radius up to 64px;
-   the focus ring rides .photo-open's radius, so all three layers move together to
-   keep the outline hugging the new shape. corner-shape is silently ignored by
-   Safari and Firefox, which keep the 24px border-radius above — the fallback is
-   automatic, so this needs no matching @supports for the old shape. */
+/* Squircle corners where supported (Chromium 139+). The superellipse needs a
+   larger radius to look as round, hence the scale. corner-shape is silently
+   ignored by Safari and Firefox, which keep the round corners above. */
 @supports (corner-shape: squircle) {
-  .photo-item,
+  .photo-item {
+    border-radius: calc(var(--radius-card) * var(--squircle-scale));
+    corner-shape: squircle;
+  }
+
   .photo-open,
   .photo-frame {
-    border-radius: 64px;
+    border-radius: calc((var(--radius-card) - var(--pad)) * var(--squircle-scale));
     corner-shape: squircle;
   }
 }
@@ -78,6 +84,7 @@
   transition: opacity 0.4s ease;
 }
 
+
 .photo-frame img.is-loaded,
 .photo-frame video.is-loaded {
   opacity: 1;
@@ -90,10 +97,14 @@
   }
 }
 
-/* Flat until hovered, then the card takes the shadow. */
+/* Deepens on hover (mouse only) or keyboard focus, as the work cards do. */
+.photo-item:has(.photo-open:focus-visible) {
+  box-shadow: var(--shadow-lg);
+}
+
 @media (hover: hover) {
   .photo-item:hover {
-    box-shadow: 0 8px 24px var(--shadow);
+    box-shadow: var(--shadow-lg);
   }
 }
 
@@ -106,29 +117,28 @@
 
 .photo-caption {
   font-size: var(--text-label);
-  color: var(--font-1);
+  color: var(--color-text);
   margin: 0 0 2px;
 }
 
 .photo-meta {
   font-size: var(--text-label);
-  color: var(--font-2);
-  margin: 0;
+  color: var(--color-text-muted);
 }
 
-@media only screen and (max-width: 1236px) {
+@media (max-width: 1236px) {
   .photos-content {
-    max-width: 720px;
+    max-width: 828px;
   }
 }
 
-@media only screen and (max-width: 940px) {
+@media (max-width: 940px) {
   .photos-content {
     max-width: 612px;
   }
 }
 
-@media only screen and (max-width: 670px) {
+@media (max-width: 670px) {
   .photos-content {
     max-width: 100%;
     padding-top: 20px;
@@ -140,7 +150,7 @@
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-overlay);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -159,12 +169,13 @@
 /* No cursor of its own — it inherits zoom-out from the scrim, since clicking
    the card closes too. Only the caption opts out, because it doesn't. */
 .lightbox-card {
+  --pad: 10px;
   margin: 0;
-  padding: 10px;
-  background-color: var(--work-background);
-  border-radius: 24px;
-  box-shadow: 0 24px 60px var(--shadow);
-  animation: lightbox-card-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: var(--pad);
+  background-color: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-xl);
+  animation: lightbox-card-in 0.25s var(--ease-spring);
 }
 
 .lightbox .photo-info {
@@ -172,7 +183,7 @@
 }
 
 .lightbox-frame {
-  border-radius: 24px;
+  border-radius: calc(var(--radius-card) - var(--pad));
   overflow: hidden;
   line-height: 0;
 }
@@ -185,20 +196,22 @@
   max-width: 100%;
   /* leaves room for the scrim padding, the card padding and the caption */
   max-height: calc(100vh - 170px);
-  border-radius: 24px;
+  border-radius: calc(var(--radius-card) - var(--pad));
 }
 
 /* Squircle to match the grid cards where supported (Chromium 139+). The media
    carries its own radius here — it is sized to its intrinsic ratio, so it does
-   not always fill the frame — so it moves up to 64px too, otherwise its inset
-   corner would sit inside the frame's clip and win. Safari and Firefox ignore
-   corner-shape and keep the 24px border-radius above. */
+   not always fill the frame. Safari and Firefox keep the round corners. */
 @supports (corner-shape: squircle) {
-  .lightbox-card,
+  .lightbox-card {
+    border-radius: calc(var(--radius-card) * var(--squircle-scale));
+    corner-shape: squircle;
+  }
+
   .lightbox-frame,
   .lightbox-frame img,
   .lightbox-frame video {
-    border-radius: 64px;
+    border-radius: calc((var(--radius-card) - var(--pad)) * var(--squircle-scale));
     corner-shape: squircle;
   }
 }

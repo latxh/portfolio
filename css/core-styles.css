@@ -6,22 +6,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: Latch;
-  src: url("../fonts/LatchMedium.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Latch;
-  src: url("../fonts/LatchBold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -51,13 +35,12 @@
      the music stack and the photo cards keep the same depth reading. */
   --focus-blue: light-dark(#1668dc, #5ba4ff);
   --background: light-dark(#f7f8f9, #121315);
-  --font-1: light-dark(#101112, #ececed);
-  --font-2: light-dark(#686e78, #9aa1ab); /* AA on both the page and a card in
-                                             either theme, with more daylight
-                                             between it and --font-1 than
-                                             before */
+  --color-text: light-dark(#101112, #ececed);
+  /* AA on both the page and a card in either theme. */
+  --color-text-muted: light-dark(#686e78, #9aa1ab);
+  /* Every raised surface: cards, tooltips, the lightbox. */
+  --surface: light-dark(#ffffff, #1c1e21);
   --surface-active: light-dark(#e8eaee, #2a2d32); /* selected nav pill */
-  --work-background: light-dark(#ffffff, #1c1e21);
   /* dims the unfocused music cards — needs more weight in dark, where a wash
      this light barely separates the card behind from the one in front */
   --card-overlay: light-dark(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.45));
@@ -72,6 +55,31 @@
      scrolling content — which stutters. */
   --surface-solid: light-dark(#fdfdfd, #191b1e);
   --scrim: light-dark(rgba(247, 248, 249, 0.8), rgba(18, 19, 21, 0.82));
+
+  /* Elevation, smallest to largest: tooltips and the music stack; cards at
+     rest and the nav pill; a lifted card; the lightbox. */
+  --shadow-sm: 0 4px 12px var(--shadow);
+  --shadow-md: 0 8px 24px var(--shadow);
+  --shadow-lg: 0 18px 40px var(--shadow);
+  --shadow-xl: 0 24px 60px var(--shadow);
+
+  /* Cards share one corner. The media inside a card is inset by the card's
+     padding, so its corner is the card's less that padding — concentric curves
+     read as one rounded edge. The squircle versions below are the same corners
+     scaled for corner-shape: squircle, which needs a larger radius to look as
+     round. */
+  --radius-card: 24px;
+  --radius-pill: 48px;
+  --squircle-scale: 2.667;
+
+  /* Motion. One spring for anything that moves, one plain ease for fades. */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-move: 0.35s;
+  --duration-fade: 0.2s;
+
+  /* Stacking. The nav floats above the page; overlays above the nav. */
+  --z-nav: 100;
+  --z-overlay: 200;
 }
 
 /* The visitor's own choice, written to <html> by the inline script in each
@@ -102,7 +110,7 @@
 }
 
 ::selection {
-  background: var(--font-1);
+  background: var(--color-text);
   color: var(--background);
 }
 
@@ -132,7 +140,7 @@ h5,
 h6,
 p,
 a {
-  color: var(--font-1);
+  color: var(--color-text);
   margin: 0;
   font-weight: 400;
 }
@@ -231,7 +239,7 @@ main,
   margin-inline: auto;
 }
 
-@media only screen and (max-width: 1236px) {
+@media (max-width: 1236px) {
   nav,
   .top,
   main,
@@ -240,7 +248,7 @@ main,
   }
 }
 
-@media only screen and (max-width: 940px) {
+@media (max-width: 940px) {
   nav,
   .top,
   main,
@@ -249,7 +257,7 @@ main,
   }
 }
 
-@media only screen and (max-width: 670px) {
+@media (max-width: 670px) {
   :root {
     --text-display: 18px;
     --text-title: 15px;
@@ -274,15 +282,11 @@ main,
     padding-bottom: 96px;
   }
 
-  .site-wrapper .top-content {
-    margin-bottom: 40px;
-  }
-
   .card-stack-container {
     display: none;
   }
 
-  .new-work-label {
+  .section-label {
     margin-bottom: 16px;
   }
 
@@ -292,11 +296,5 @@ main,
 
   footer {
     padding: 0 16px;
-  }
-}
-
-@media only screen and (max-height: 1080px) {
-  .site-wrapper .top-content {
-    margin-bottom: 36px;
   }
 }

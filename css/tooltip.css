@@ -3,7 +3,8 @@
 
    Three details worth keeping:
    - offset is calc(100% + 10px) rather than a percentage, so it sits the same
-     distance from a 38px control and a 300px card
+     distance from a 38px control and a 300px card (nav tooltips measure their
+     10px from the pill's edge instead — see nav.css)
    - rotate cancels the parent's --tilt, so a tilted card gets a level tooltip.
      Falls back to 0deg where --tilt isn't set
    - white needs the shadow to separate it from the page, which is nearly the
@@ -17,9 +18,9 @@
   padding: 6px 10px;
   border: none;
   border-radius: 8px;
-  background-color: var(--work-background);
-  box-shadow: 0 4px 12px var(--shadow);
-  color: var(--font-1);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
   font-family: var(--font-stack);
   font-size: var(--text-micro);
   text-align: center;
@@ -34,6 +35,13 @@
   visibility: hidden;
   opacity: 0;
   transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+/* Fades in place, without the scale, under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .tool-tip {
+    transform: none;
+  }
 }
 
 /* For anything low on the page, where a tooltip below would fall off. */

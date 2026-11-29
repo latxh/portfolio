@@ -226,8 +226,6 @@
   if (window.FontFace && document.fonts && document.fonts.add) {
     [
       { file: "LatchRegular.woff2", weight: "400" },
-      { file: "LatchMedium.woff2", weight: "600" },
-      { file: "LatchBold.woff2", weight: "700" },
     ].forEach(function (face) {
       try {
         var ff = new FontFace("Latch", "url(/fonts/" + face.file + ") format('woff2')", {

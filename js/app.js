@@ -246,7 +246,7 @@ const copyEmail = (el) => {
 
 const initFooterYear = () => {
   const year = new Date().getFullYear();
-  document.querySelectorAll(".tm").forEach((el) => {
+  document.querySelectorAll(".footer-year").forEach((el) => {
     el.textContent = `${year} TM`;
   });
 };

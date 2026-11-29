@@ -7,15 +7,20 @@
   overflow: visible;
 }
 
+/* Album covers fill their card edge to edge — no frame, unlike the work and
+   photo cards — so the cover, the card and the dimming overlay all share one
+   corner. */
 .music-card {
+  --radius: 8px;
   position: absolute;
   width: 80px;
   height: 80px;
-  background-color: var(--work-background);
-  border-radius: 8px;
-  transition: transform 0.3s ease, background-color 0.2s;
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  transition: transform var(--duration-move) var(--ease-spring),
+    background-color var(--duration-fade);
   cursor: pointer;
-  box-shadow: 0 4px 15px var(--shadow);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,7 +32,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 .music-card::after {
@@ -35,9 +40,18 @@
   position: absolute;
   inset: 0;
   background: var(--card-overlay-clear);
-  border-radius: 6px;
-  transition: background 0.3s ease;
+  border-radius: var(--radius);
+  transition: background var(--duration-move) ease;
   pointer-events: none;
+}
+
+@supports (corner-shape: squircle) {
+  .music-card,
+  .music-card img,
+  .music-card::after {
+    border-radius: calc(var(--radius) * var(--squircle-scale));
+    corner-shape: squircle;
+  }
 }
 
 .card-1 {
@@ -52,35 +66,10 @@
   background: var(--card-overlay);
 }
 
-.music-card.card-1:hover {
-  transform: rotate(-8deg) translateY(-16px);
-}
-
-.music-card.card-1:hover::after,
-.music-card.card-3:hover::after {
-  background: var(--card-overlay-clear);
-}
-
-.music-card.card-1:hover ~ .music-card.card-2 {
-  transform: translateX(20px) translateY(-8px) rotate(15deg);
-}
-
-.music-card.card-1:hover ~ .music-card.card-2::after {
-  background: var(--card-overlay);
-}
-
-.music-card.card-1:hover ~ .music-card.card-3 {
-  transform: translateX(25px) translateY(5px) rotate(25deg);
-}
-
 .card-2 {
   top: 11px;
   left: 58px;
   z-index: 3;
-}
-
-.music-card.card-2:hover {
-  transform: translateY(-8px);
 }
 
 .card-3 {
@@ -90,20 +79,50 @@
   transform: rotate(8deg);
 }
 
-.music-card.card-3:hover {
-  transform: rotate(8deg) translateY(-16px);
-}
+/* The stack fans open around the card in front — for the pointer on mouse
+   devices (on touch a tap would leave it fanned), and for keyboard focus
+   everywhere. Same moves either way. */
+@media (hover: hover) {
+  .music-card.card-1:hover {
+    transform: rotate(-8deg) translateY(-16px);
+  }
 
-.card-stack-container:has(.music-card.card-3:hover) .music-card.card-1 {
-  transform: translateX(-25px) translateY(5px) rotate(-25deg);
-}
+  .music-card.card-1:hover::after,
+  .music-card.card-3:hover::after {
+    background: var(--card-overlay-clear);
+  }
 
-.card-stack-container:has(.music-card.card-3:hover) .music-card.card-2 {
-  transform: translateX(-20px) translateY(-8px) rotate(-15deg);
-}
+  .music-card.card-1:hover ~ .music-card.card-2 {
+    transform: translateX(20px) translateY(-8px) rotate(15deg);
+  }
 
-.card-stack-container:has(.music-card.card-3:hover) .music-card.card-2::after {
-  background: var(--card-overlay);
+  .music-card.card-1:hover ~ .music-card.card-2::after {
+    background: var(--card-overlay);
+  }
+
+  .music-card.card-1:hover ~ .music-card.card-3 {
+    transform: translateX(25px) translateY(5px) rotate(25deg);
+  }
+
+  .music-card.card-2:hover {
+    transform: translateY(-8px);
+  }
+
+  .music-card.card-3:hover {
+    transform: rotate(8deg) translateY(-16px);
+  }
+
+  .card-stack-container:has(.music-card.card-3:hover) .music-card.card-1 {
+    transform: translateX(-25px) translateY(5px) rotate(-25deg);
+  }
+
+  .card-stack-container:has(.music-card.card-3:hover) .music-card.card-2 {
+    transform: translateX(-20px) translateY(-8px) rotate(-15deg);
+  }
+
+  .card-stack-container:has(.music-card.card-3:hover) .music-card.card-2::after {
+    background: var(--card-overlay);
+  }
 }
 
 /* Focus only fans the card out and clears its overlay — the ring itself is the
@@ -147,4 +166,24 @@
 
 .card-stack-container:has(.music-card.card-3:focus-visible) .music-card.card-2::after {
   background: var(--card-overlay);
+}
+
+/* Under reduced motion the stack stays put; the overlays still lift off the
+   card being pointed at or focused, so the highlight survives. */
+@media (prefers-reduced-motion: reduce) {
+  .music-card {
+    transition: background-color var(--duration-fade);
+  }
+
+  .card-stack-container .music-card.card-1 {
+    transform: rotate(-8deg) !important;
+  }
+
+  .card-stack-container .music-card.card-2 {
+    transform: none !important;
+  }
+
+  .card-stack-container .music-card.card-3 {
+    transform: rotate(8deg) !important;
+  }
 }
