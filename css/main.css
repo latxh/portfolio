@@ -70,6 +70,12 @@
   margin: 0;
 }
 
+/* A second row's heading sits further from the fan above it, so the two rows
+   read as separate groups rather than one stack. */
+.work-fan + .new-work-label {
+  margin-top: 64px;
+}
+
 .tm {
   color: var(--font-2);
 }
@@ -239,6 +245,10 @@
     grid-template-columns: 1fr;
     gap: 16px;
     margin-bottom: 32px;
+  }
+
+  .work-fan + .new-work-label {
+    margin-top: 40px;
   }
 
   /* Full width and a fixed height, so the square plate is cropped to a banner.
