@@ -71,39 +71,6 @@
      hover), so touch devices never composite a live backdrop-filter over
      scrolling content — which stutters. */
   --surface-solid: light-dark(#fdfdfd, #191b1e);
-  /* The band the work-card shine cycles through, from the trainer-gallery-holo
-     recipe in simeydotme/pokemon-cards-css. Muted and half-transparent rather
-     than pastel — this one is a single wide sweep instead of a fine grid, so
-     the colours are read at size and anything more saturated turns to poster
-     paint under the contrast filter.
-
-     The seventh is the first again, a hair lighter: the gradient repeats, so
-     the run has to close on the hue it opened with or the tile joins show. */
-  --holo-1: hsl(283 49% 60% / 0.75);
-  --holo-2: hsl(2 74% 59% / 0.75);
-  --holo-3: hsl(53 67% 53% / 0.75);
-  --holo-4: hsl(93 56% 52% / 0.75);
-  --holo-5: hsl(176 38% 50% / 0.75);
-  --holo-6: hsl(228 100% 77% / 0.75);
-  --holo-7: hsl(283 49% 61% / 0.75);
-
-  /* The rippled surface the band is read through — concentric contours that
-     warp around a focus, so the colour bends rather than running straight.
-     This is illusion.png from simeydotme/pokemon-cards-css, where it is the
-     --foil for the Shiny Rare and V Full Art cards. That project is GPL-3. */
-  --holo-texture: url("../assets/holo-illusion.png");
-
-  /* Falloff of the foil away from the cursor, as mask alpha at 40% and 100% of
-     the radius. Themed, and by a wide margin: a floor that reads as nothing
-     over a dark plate still reads as legible grey lines over a white one, since
-     the eye picks up far smaller deviations against a uniform bright field. Set
-     the two to the same numbers and light looks like it has no falloff at all,
-     which is exactly what a single shared value produced.
-
-     Colours rather than numbers, so unlike the rest of the foil's dials these
-     two can ride light-dark() and stay in one declaration apiece. */
-  --holo-gate-mid: light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.55));
-  --holo-gate-edge: light-dark(rgb(0 0 0 / 0), rgb(0 0 0 / 0.12));
   --scrim: light-dark(rgba(247, 248, 249, 0.8), rgba(18, 19, 21, 0.82));
 }
 
