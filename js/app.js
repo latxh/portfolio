@@ -400,18 +400,29 @@ const initWorkPreviews = () => {
     root.dataset.theme === "light" && img.dataset.srcLight
       ? img.dataset.srcLight
       : img.dataset.src;
+  // Fetch and decode off-DOM, then hand the card a ready image, so it never
+  // paints a half-decoded frame. A theme flip mid-fetch wins over this one.
+  const show = (img) => {
+    const src = pick(img);
+    const ready = new Image();
+    ready.src = src;
+    const decoded = ready.decode ? ready.decode() : Promise.resolve();
+    decoded
+      .catch(() => {})
+      .then(() => {
+        if (pick(img) === src) img.src = src;
+      });
+  };
   const load = (img) => {
-    if (img.dataset.loaded) return;
+    if (img.dataset.loaded !== undefined) return;
     img.dataset.loaded = "";
-    img.src = pick(img);
+    show(img);
   };
 
   // The theme toggle flips data-theme; shots already loaded follow it.
   new MutationObserver(() => {
     shots.forEach((img) => {
-      if (img.dataset.loaded !== undefined && img.dataset.srcLight) {
-        img.src = pick(img);
-      }
+      if (img.dataset.loaded !== undefined && img.dataset.srcLight) show(img);
     });
   }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   const loadAll = () => {
