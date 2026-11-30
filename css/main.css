@@ -291,60 +291,49 @@
   }
 }
 
-/* Four tilted cards get too small to read on a phone — stack them full width. */
+/* Phones: the company cards sit in a flat 2x2 grid of squares and the two
+   side-project cards stack full width at their desktop 2:1. Each plate is shown
+   whole (no crop), so the logo baked into it shrinks with its card — a full-width
+   banner made every mark read twice the size it does on desktop.
+
+   Corners keep the desktop percentages, which stay circular because the boxes
+   keep their own aspect ratios. The frame is a flat 5px: at roughly 170px a card
+   it is about the share of the card the desktop frame is. */
 @media (max-width: 670px) {
   .work-fan {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
     margin-bottom: 32px;
+  }
+
+  .work-fan--games {
+    grid-template-columns: 1fr;
   }
 
   .work-fan + .section-label {
     margin-top: 40px;
   }
 
-  /* Full width and a fixed height, so the square plate is cropped to a banner.
-     240px is measured rather than picked: the tallest of the four marks covers
-     53% of its tile's height, and object-fit: cover shows a centred band of
-     height/width of the source. At 240px that band runs from 83% of the image
-     on a 320px phone down to 60% on a 430px one, so every mark clears its crop
-     with room to spare at any width a phone actually is.
-
-     A fixed height doesn't scale with the viewport the way the rest of the card
-     does; aspect-ratio: 3 / 2 would, and lands in the same place at common
-     widths, if that trade reads better later.
-
-     The frame is pinned to 7px rather than carried over as a percentage. The
-     0.65%-of-the-row rule exists so the frame keeps its proportion as the row
-     divides into four; here the card is the row, so the same rule would draw
-     7.1px on a 320px phone and 9.8px on a 430px one — up to a third heavier
-     than the 7.31px a full-width desktop card gets. Against a short banner the
-     percentage also misleads, being a share of the width while the eye reads it
-     against the much shorter height. A flat 7px matches desktop at every phone
-     size, which is what a frame this thin should do.
-
-     Radius has to leave percentages behind here. 8% of a rectangle is 8% of the
-     width horizontally and 8% of the height vertically, which draws an ellipse
-     at the corners; the same reason photos.css sizes its card radius in px. */
-  /* Laid flat on a phone: stacked full width, a shadow only adds noise. */
+  /* Laid flat on a phone: a shadow only adds noise. */
   .work-card {
     flex: none;
-    padding: 7px;
-    aspect-ratio: auto;
-    height: 240px;
-    border-radius: 24px;
+    padding: 5px;
     box-shadow: none;
   }
 
-  /* The plate fills the card and crops, rather than setting the card's height
-     from its own square. object-fit: cover is already on the img. */
-  .work-card__media,
-  .work-card picture,
-  .work-card img {
-    height: 100%;
+  /* The plate inside sets the height; the card's own 1:1 would leave a tall
+     empty frame under a 2:1 plate. */
+  .work-fan--games .work-card {
     aspect-ratio: auto;
-    border-radius: 18px;
+    border-radius: 4% / 8%;
+  }
+
+  .work-fan--games .work-card__media,
+  .work-fan--games .work-card picture,
+  .work-fan--games .work-card img {
+    aspect-ratio: 2 / 1;
+    border-radius: 3% / 6%;
   }
 
   /* The fan reads as scatter at full width, but as sloppiness in a 2x2 grid —
