@@ -1,6 +1,6 @@
 const MESSAGE_LIST = [
   "Painting with code",
-  "Be kind always",
+  "Home is Toronto",
   "Lo' Howler",
   "Till the next",
 ];
