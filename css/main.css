@@ -219,18 +219,26 @@
   /* Side-project cards swap their plate for a shot of the game while hovered.
      The shot has the logo baked in at the same spot (plus a soft shade behind
      it), so only the background seems to change. app.js gives it a src once
-     the page has loaded, so it never competes with the page itself. */
+     the page has loaded, so it never competes with the page itself.
+     Hidden as well as transparent while at rest: an opacity-0 layer can still
+     paint for a frame when its image arrives mid-load, which flashed the shot
+     over the plate. visibility flips after the fade out and before the fade
+     in, so the fade itself is unchanged. */
   .work-card__preview {
     display: block;
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity var(--duration-fade) ease;
+    visibility: hidden;
+    transition: opacity var(--duration-fade) ease,
+      visibility 0s linear var(--duration-fade);
     pointer-events: none;
   }
 
   .work-card:is(:hover, :focus-visible) .work-card__preview {
     opacity: 1;
+    visibility: visible;
+    transition: opacity var(--duration-fade) ease, visibility 0s;
   }
 
   .work-card__preview .work-card__still {
