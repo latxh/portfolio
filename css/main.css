@@ -179,7 +179,7 @@
    below (2 × 51% less one 2% overlap), at the same height — so 2:1, since a
    square card is 26.5% of the row. Radii are split per axis to keep the
    corners round, and the tilts are gentler: the same angle swings a card twice
-   as wide twice as far. Desktop only — phones stack every card as a banner. */
+   as wide twice as far. Phones get their own sizes and tilts below. */
 @media (min-width: 671px) {
   .work-fan--games .work-card {
     flex-basis: 51%;
@@ -291,12 +291,18 @@
   }
 }
 
-/* Four tilted cards get too small to read on a phone — stack them full width. */
+/* Phones: the desktop fan, shrunk and overlapped harder so the cards stay big
+   enough to read — four squares at 31% of the row with an 8% overlap (4 × 31 −
+   3 × 8 = 100), and the two side-project cards at 54% with the same overlap.
+   The scatter angles carry over from desktop at about two thirds, since a
+   smaller card swings less far before it looks sloppy.
+
+   Each plate is shown whole, so the logo baked into it shrinks with its card.
+   The frame is a flat 4px (about the desktop frame's share of a ~110px card),
+   and a small shadow keeps overlapping cards apart — in dark mode the frames
+   alone blur together. */
 @media (max-width: 670px) {
   .work-fan {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
     margin-bottom: 32px;
   }
 
@@ -304,64 +310,49 @@
     margin-top: 40px;
   }
 
-  /* Full width and a fixed height, so the square plate is cropped to a banner.
-     240px is measured rather than picked: the tallest of the four marks covers
-     53% of its tile's height, and object-fit: cover shows a centred band of
-     height/width of the source. At 240px that band runs from 83% of the image
-     on a 320px phone down to 60% on a 430px one, so every mark clears its crop
-     with room to spare at any width a phone actually is.
-
-     A fixed height doesn't scale with the viewport the way the rest of the card
-     does; aspect-ratio: 3 / 2 would, and lands in the same place at common
-     widths, if that trade reads better later.
-
-     The frame is pinned to 7px rather than carried over as a percentage. The
-     0.65%-of-the-row rule exists so the frame keeps its proportion as the row
-     divides into four; here the card is the row, so the same rule would draw
-     7.1px on a 320px phone and 9.8px on a 430px one — up to a third heavier
-     than the 7.31px a full-width desktop card gets. Against a short banner the
-     percentage also misleads, being a share of the width while the eye reads it
-     against the much shorter height. A flat 7px matches desktop at every phone
-     size, which is what a frame this thin should do.
-
-     Radius has to leave percentages behind here. 8% of a rectangle is 8% of the
-     width horizontally and 8% of the height vertically, which draws an ellipse
-     at the corners; the same reason photos.css sizes its card radius in px. */
-  /* Laid flat on a phone: stacked full width, a shadow only adds noise. */
   .work-card {
-    flex: none;
-    padding: 7px;
-    aspect-ratio: auto;
-    height: 240px;
-    border-radius: 24px;
-    box-shadow: none;
+    flex-basis: 31%;
+    padding: 4px;
+    box-shadow: var(--shadow-sm);
   }
 
-  /* The plate fills the card and crops, rather than setting the card's height
-     from its own square. object-fit: cover is already on the img. */
-  .work-card__media,
-  .work-card picture,
-  .work-card img {
-    height: 100%;
-    aspect-ratio: auto;
-    border-radius: 18px;
+  .work-card + .work-card {
+    margin-left: -8%;
   }
 
-  /* The fan reads as scatter at full width, but as sloppiness in a 2x2 grid —
-     square them up. Needs .work-fan and :nth-child(n) to outrank the per-card
-     angles (games row included), since a media query adds no specificity. */
-  .work-fan .work-card:nth-child(n) {
-    --tilt: 0deg;
-    --stagger: 0%;
+  .work-card:nth-child(1) { --tilt: -3.7deg; }
+  .work-card:nth-child(2) { --tilt: 2.2deg; }
+  .work-card:nth-child(3) { --tilt: -4deg; }
+  .work-card:nth-child(4) { --tilt: 6.2deg; }
+
+  /* The plate inside sets the height; the card's own 1:1 would leave an empty
+     frame under a 2:1 plate. */
+  .work-fan--games .work-card {
+    flex-basis: 54%;
+    aspect-ratio: auto;
+    border-radius: 4% / 8%;
+  }
+
+  .work-fan--games .work-card__media,
+  .work-fan--games .work-card picture,
+  .work-fan--games .work-card img {
+    aspect-ratio: 2 / 1;
+    border-radius: 3% / 6%;
+  }
+
+  .work-fan--games .work-card:nth-child(1) {
+    --tilt: -2.4deg;
+    --stagger: 2%;
+  }
+
+  .work-fan--games .work-card:nth-child(2) {
+    --tilt: 2.8deg;
+    --stagger: -2%;
   }
 
   /* No labels on a phone: the logos speak for themselves, and each card's
      aria-label still names it for screen readers. */
   .work-card .tool-tip {
     display: none;
-  }
-
-  .work-card + .work-card {
-    margin-left: 0;
   }
 }
