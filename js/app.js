@@ -392,12 +392,28 @@ const initWorkPreviews = () => {
   const shots = document.querySelectorAll(".work-card__still[data-src]");
   if (!shots.length) return;
   const fine = window.matchMedia("(hover: hover) and (min-width: 671px)");
+  const root = document.documentElement;
 
+  // A shot may carry a light-theme cut (data-src-light); data-src is the
+  // default and the dark one. Only the cut for the resolved theme is fetched.
+  const pick = (img) =>
+    root.dataset.theme === "light" && img.dataset.srcLight
+      ? img.dataset.srcLight
+      : img.dataset.src;
   const load = (img) => {
-    if (!img.dataset.src) return;
-    img.src = img.dataset.src;
-    delete img.dataset.src;
+    if (img.dataset.loaded) return;
+    img.dataset.loaded = "";
+    img.src = pick(img);
   };
+
+  // The theme toggle flips data-theme; shots already loaded follow it.
+  new MutationObserver(() => {
+    shots.forEach((img) => {
+      if (img.dataset.loaded !== undefined && img.dataset.srcLight) {
+        img.src = pick(img);
+      }
+    });
+  }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   const loadAll = () => {
     if (fine.matches) shots.forEach(load);
   };
