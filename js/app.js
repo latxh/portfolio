@@ -384,65 +384,6 @@ const initTheme = () => {
   });
 };
 
-// The side-project hover shots are only seen on hover, so they hold back
-// (data-src) until the page has finished loading and the browser is idle —
-// or until the card is pointed at, whichever comes first. Phones never load
-// them: the preview isn't shown without hover.
-const initWorkPreviews = () => {
-  const shots = document.querySelectorAll(".work-card__still[data-src]");
-  if (!shots.length) return;
-  const fine = window.matchMedia("(hover: hover) and (min-width: 671px)");
-  const root = document.documentElement;
-
-  // A shot may carry a light-theme cut (data-src-light); data-src is the
-  // default and the dark one. Only the cut for the resolved theme is fetched.
-  const pick = (img) =>
-    root.dataset.theme === "light" && img.dataset.srcLight
-      ? img.dataset.srcLight
-      : img.dataset.src;
-  // Fetch and decode off-DOM, then hand the card a ready image, so it never
-  // paints a half-decoded frame. A theme flip mid-fetch wins over this one.
-  const show = (img) => {
-    const src = pick(img);
-    const ready = new Image();
-    ready.src = src;
-    const decoded = ready.decode ? ready.decode() : Promise.resolve();
-    decoded
-      .catch(() => {})
-      .then(() => {
-        if (pick(img) === src) img.src = src;
-      });
-  };
-  const load = (img) => {
-    if (img.dataset.loaded !== undefined) return;
-    img.dataset.loaded = "";
-    show(img);
-  };
-
-  // The theme toggle flips data-theme; shots already loaded follow it.
-  new MutationObserver(() => {
-    shots.forEach((img) => {
-      if (img.dataset.loaded !== undefined && img.dataset.srcLight) show(img);
-    });
-  }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  const loadAll = () => {
-    if (fine.matches) shots.forEach(load);
-  };
-
-  shots.forEach((img) => {
-    img.closest(".work-card").addEventListener("pointerenter", () => {
-      if (fine.matches) load(img);
-    });
-  });
-
-  const whenIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
-  const afterLoad = () => whenIdle(loadAll, { timeout: 2000 });
-  if (document.readyState === "complete") afterLoad();
-  else window.addEventListener("load", afterLoad, { once: true });
-  // A window widened past the phone layout later still gets them.
-  fine.addEventListener("change", loadAll);
-};
-
 const initPillNav = () => {
   document.querySelectorAll(".pill-nav").forEach((pill) => {
     const tabs = pill.querySelectorAll(".pill-tab");
@@ -599,7 +540,6 @@ const initPillNav = () => {
 };
 
 initTheme();
-initWorkPreviews();
 initPillNav();
 initFooterYear();
 initRandomMessage();

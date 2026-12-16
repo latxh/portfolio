@@ -122,17 +122,11 @@
   border-radius: 6%;
 }
 
-/* Wraps the plate and, on the side-project cards, the hover preview that fades
-   in over it. Clips the preview to the plate's corners. */
+/* Wraps the plate on the side-project cards and clips it to the card's corners. */
 .work-card__media {
   display: block;
   position: relative;
   overflow: hidden;
-}
-
-/* Only exists where it can be hovered: phones never fetch the shots. */
-.work-card__preview {
-  display: none;
 }
 
 /* height: auto is load-bearing — the width/height attributes on the markup are
@@ -214,40 +208,6 @@
     --pop: 1.03;
     box-shadow: var(--shadow-lg);
     z-index: 5;
-  }
-
-  /* Side-project cards swap their plate for a shot of the game while hovered.
-     The shot has the logo baked in at the same spot (plus a soft shade behind
-     it), so only the background seems to change. app.js gives it a src once
-     the page has loaded, so it never competes with the page itself.
-     Hidden as well as transparent while at rest: an opacity-0 layer can still
-     paint for a frame when its image arrives mid-load, which flashed the shot
-     over the plate. visibility flips after the fade out and before the fade
-     in, so the fade itself is unchanged. */
-  .work-card__preview {
-    display: block;
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity var(--duration-fade) ease,
-      visibility 0s linear var(--duration-fade);
-    pointer-events: none;
-  }
-
-  .work-card:is(:hover, :focus-visible) .work-card__preview {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity var(--duration-fade) ease, visibility 0s;
-  }
-
-  .work-card__preview .work-card__still {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 0;
   }
 
   /* Cards on both sides push away from the hovered one by the same amount, so
