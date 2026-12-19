@@ -3,6 +3,7 @@ const MESSAGE_LIST = [
   "Home is Toronto",
   "Lo' Howler",
   "Till the next",
+  "Kindness is free",
 ];
 
 const MUSIC_LIST = [
